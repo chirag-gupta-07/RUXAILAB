@@ -180,12 +180,22 @@ const valida = () => {
   return true
 }
 
+const saveTask = () => {
+  if (!localTask.value.taskName?.trim()) {
+    step.value = '1'
+    taskBasicInfoRef.value?.checkTaskNameValidation()
+    return false
+  }
+  emit('validate', localTask.value)
+  return true
+}
+
 const resetVal = () => {
   step.value = '1'
   localTask.value = { ...props.task }
 }
 
-defineExpose({ valida, resetVal })
+defineExpose({ valida, resetVal, saveTask })
 </script>
 
 <style scoped>

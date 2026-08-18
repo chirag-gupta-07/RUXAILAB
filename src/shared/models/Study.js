@@ -175,7 +175,10 @@ export default class Study {
     return {
       testTitle: this.testTitle,
       testDescription: this.testDescription,
-      testAdmin: this.testAdmin.toFirestore(),
+      testAdmin:
+        typeof this.testAdmin?.toFirestore === 'function'
+          ? this.testAdmin.toFirestore()
+          : this.testAdmin,
       testType: this.testType,
       testStructure: this.testStructure,
       testOptions: this.testOptions,

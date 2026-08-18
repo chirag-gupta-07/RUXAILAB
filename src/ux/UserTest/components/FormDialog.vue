@@ -84,7 +84,11 @@ const form = ref(null)
 
 // Emit validated task on submit
 const validate = () => {
-  form.value?.valida()
+  if (form.value?.saveTask) {
+    form.value.saveTask()
+  } else {
+    form.value?.valida()
+  }
 }
 
 const submit = (task) => {

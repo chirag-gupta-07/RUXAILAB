@@ -47,9 +47,9 @@ export default class Controller {
     return addDoc(collection(db, col), payload)
   }
 
-  async set(col, docId, payload) {
+  async set(col, docId, payload, options = {}) {
     const ref = doc(db, `${col}/${docId}`)
-    return setDoc(ref, payload)
+    return setDoc(ref, payload, options)
   }
 
   async readOne(col, docId) {

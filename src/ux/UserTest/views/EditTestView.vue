@@ -182,17 +182,23 @@ const isModerated = computed(
 
 const getTasks = () => {
   const tasksData = test.value?.testStructure?.userTasks || []
-  store.dispatch('UserStudy/setTasks', structuredClone(tasksData))
+  if (tasksData.length > 0 || (store.getters['UserStudy/tasks'] || []).length === 0) {
+    store.dispatch('UserStudy/setTasks', structuredClone(tasksData))
+  }
 }
 
 const getPreTest = () => {
   const preTestData = test.value?.testStructure?.preTest || []
-  store.dispatch('UserStudy/setPreTest', structuredClone(preTestData))
+  if (preTestData.length > 0 || (store.getters['UserStudy/preTest'] || []).length === 0) {
+    store.dispatch('UserStudy/setPreTest', structuredClone(preTestData))
+  }
 }
 
 const getPostTest = () => {
   const postTestData = test.value?.testStructure?.postTest || []
-  store.dispatch('UserStudy/setPostTest', structuredClone(postTestData))
+  if (postTestData.length > 0 || (store.getters['UserStudy/postTest'] || []).length === 0) {
+    store.dispatch('UserStudy/setPostTest', structuredClone(postTestData))
+  }
 }
 
 const hasEyeTracking = computed(() => {
@@ -239,8 +245,10 @@ const save = async () => {
       testStructure.videoCall = structuredClone(videoCallConfig.value)
     }
 
-    const rawData = { ...test.value, testStructure: testStructure }
+    const testId = route.params.id
+    const rawData = { ...test.value, id: testId, testStructure: testStructure }
     const study = instantiateStudyByType(rawData.testType, rawData)
+    study.id = testId
     await store.dispatch('updateStudy', study)
     showSuccess('pages.editTest.updatedTest')
   } catch {

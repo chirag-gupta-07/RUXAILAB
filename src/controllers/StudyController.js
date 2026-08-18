@@ -106,18 +106,15 @@ export default class StudyController extends Controller {
 
   async updateStudy(payload) {
     try {
-      const { id, ...partialStudy } = payload
-      const study =
+      const id = payload.id
+      const rawStudy =
         typeof payload.toFirestore === 'function'
           ? payload.toFirestore()
-          : partialStudy
+          : payload
 
-      const response =
-        await FirebaseFunctionsController.callHttpsCallableFunction(
-          'updateStudyWithAudit',
-          { studyId: id, study },
-        )
-      return response.data
+      // Strip undefined values
+      const study = JSON.parse(JSON.stringify(rawStudy))
+      return super.set(COLLECTION, id, study, { merge: true })
     } catch (e) {
       throw e
     }

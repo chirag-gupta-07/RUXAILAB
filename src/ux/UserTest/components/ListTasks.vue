@@ -184,7 +184,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, computed, watch } from 'vue'
 import { useStore } from 'vuex'
 import { useI18n } from 'vue-i18n'
 import FormDialog from './FormDialog.vue'
@@ -320,13 +320,23 @@ const addTask = async (newTask) => {
 }
 
 const setAllTasks = () => {
-  allTasks.value = Object.assign(
-    store.getters['UserStudy/tasks'],
-    store.state.Tests.Test.testStructure.userTasks,
-  )
+  const currentTasks = store.getters['UserStudy/tasks'] || store.state.Tests.Test?.testStructure?.userTasks || []
+  allTasks.value = Array.isArray(currentTasks) ? [...currentTasks] : []
 }
 
-// Helper functions for task type chips
+watch(
+  () => store.getters['UserStudy/tasks'],
+  (newTasks) => {
+    if (Array.isArray(newTasks)) {
+      allTasks.value = [...newTasks]
+    }
+  },
+  { immediate: true, deep: true },
+)
+
+onMounted(() => {
+  setAllTasks()
+})
 const getTaskTypeColor = (taskType) => {
   const colors = {
     'no-answer': 'grey',

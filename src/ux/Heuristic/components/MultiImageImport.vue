@@ -47,11 +47,11 @@ import { ref } from 'vue'
 import { useStore } from 'vuex'
 import { useI18n } from 'vue-i18n'
 import {
-  getStorage,
   ref as storageRef,
   uploadBytes,
   getDownloadURL,
 } from 'firebase/storage'
+import { storage } from '@/app/plugins/firebase'
 
 const props = defineProps({
   heuristicId: {
@@ -109,7 +109,6 @@ const uploadFile = async (_event) => {
     const timestamp = Date.now()
     const uniqueFilename = `${timestamp}-${file.name}`
 
-    const storage = getStorage()
     const storageReference = storageRef(
       storage,
       `tests/${props.testId}/heuristic_${props.heuristicId}/${props.questionId}/${uniqueFilename}`,

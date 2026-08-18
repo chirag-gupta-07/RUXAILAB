@@ -45,11 +45,11 @@
 import { computed } from 'vue'
 import { useStore } from 'vuex'
 import {
-  getStorage,
   ref as storageRef,
   uploadBytes,
   getDownloadURL,
 } from 'firebase/storage'
+import { storage } from '@/app/plugins/firebase'
 
 const props = defineProps({
   heuristicId: {
@@ -142,7 +142,6 @@ const uploadSelectedFile = async (file, index = 0) => {
     if (!file) {
       return
     }
-    const storage = getStorage()
     const storagePath = `tests/${props.testId}/heuristic_${props.heuristicId}/${props.questionId}/${uniqueStorageName(file, index)}`
     const storageReference = storageRef(storage, storagePath)
     await uploadBytes(storageReference, file)

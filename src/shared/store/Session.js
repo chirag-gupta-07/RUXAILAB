@@ -416,6 +416,10 @@ export default {
 
       try {
         const user = getters.user
+        if (!user || !user.email) {
+          commit('SET_SESSIONS', [])
+          return []
+        }
 
         const result = await new SessionController().getInvitedSessions({
           email: user.email,
